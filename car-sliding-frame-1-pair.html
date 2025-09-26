@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Sliding Frame (1 Pair)</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+  <header>
+    <a href="index.html"><img src="images/logo.jpeg" alt="Logo" class="logo"></a>
+    <h1>Car Sliding Frame (1 Pair)</h1>
+  </header>
+  <main>
+    <img src="images/car-sliding.jpeg" alt="Car Sliding Frame (1 Pair)" class="product-img">
+    <h2>Price: ₹499</h2>
+    <p>Durable sliding frame for cars.</p>
+    <section class="buy-now">
+      <button id="rzp-button1">Buy Now</button>
+      <p>📦 Expected Delivery: 0–7 Days</p>
+    </section>
+  </main>
+  <script>
+    var options = {
+        "key": "rzp_test_RKCwQeIULJesrC",
+        "amount": "49900",
+        "currency": "INR",
+        "name": "Gear Box Graphics",
+        "description": "Car Sliding Frame (1 Pair)",
+        "image": "images/logo.jpeg",
+        "handler": function (response) {
+            alert("Payment successful! Payment ID: " + response.razorpay_payment_id);
+        },
+        "theme": {
+            "color": "#3399cc"
+        }
+    };
+    var rzp1 = new Razorpay(options);
+    document.getElementById('rzp-button1').onclick = function(e) {
+        rzp1.open();
+        e.preventDefault();
+    }
+  </script>
+</body>
+</html>

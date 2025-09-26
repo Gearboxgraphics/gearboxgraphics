@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Framed Car Poster</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+  <header>
+    <a href="index.html"><img src="images/logo.jpeg" alt="Logo" class="logo"></a>
+    <h1>Framed Car Poster</h1>
+  </header>
+  <main>
+    <img src="images/framed-car-poster.jpeg" alt="Framed Car Poster" class="product-img">
+    <h2>Price: ₹549</h2>
+    <p>Premium framed car poster.</p>
+    <section class="buy-now">
+      <button id="rzp-button1">Buy Now</button>
+      <p>📦 Expected Delivery: 0–7 Days</p>
+    </section>
+  </main>
+  <script>
+    var options = {
+        "key": "rzp_test_RKCwQeIULJesrC",
+        "amount": "54900",
+        "currency": "INR",
+        "name": "Gear Box Graphics",
+        "description": "Framed Car Poster",
+        "image": "images/logo.jpeg",
+        "handler": function (response) {
+            alert("Payment successful! Payment ID: " + response.razorpay_payment_id);
+        },
+        "theme": {
+            "color": "#3399cc"
+        }
+    };
+    var rzp1 = new Razorpay(options);
+    document.getElementById('rzp-button1').onclick = function(e) {
+        rzp1.open();
+        e.preventDefault();
+    }
+  </script>
+</body>
+</html>
